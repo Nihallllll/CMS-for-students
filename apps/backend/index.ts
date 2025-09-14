@@ -8,8 +8,11 @@ import {SignupSchema} from "common/inputs";
 const app = express();
 
 app.use(cors());
-app.use(json())
-app.post("/signup" , async(req,res)=>{
+app.use(json());
+
+app.use("/admin" , adminRoute);
+app.use("/users" , userRoute);
+app.post("/signin" , async(req,res)=>{
   const {success , data } =SignupSchema.safeParse(req.body);
   if(!success){
     console.log(data)
